@@ -11,11 +11,13 @@ export class UsersService implements OnModuleInit {
     private readonly usersRepository: Repository<User>,
   ) {}
 
-  /** Seed a demo user so the login endpoint is usable out of the box. */
+  /** Seed an admin user so the login endpoint is usable out of the box. */
   async onModuleInit(): Promise<void> {
-    const existing = await this.findByUsername('admin');
+    const username = process.env.ADMIN_USERNAME ?? 'admin';
+    const password = process.env.ADMIN_PASSWORD ?? 'Admin@123';
+    const existing = await this.findByUsername(username);
     if (!existing) {
-      await this.create('admin', 'admin123');
+      await this.create(username, password);
     }
   }
 
